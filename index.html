@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Formulario de seguimiento · Pie diabético</title>
+  <style>
+    /* =====================================================
+       ESTILOS GENERALES: diseño sencillo, legible y adaptable
+       a teléfonos, tabletas y ordenadores.
+       ===================================================== */
+    :root {
+      color-scheme: light;
+      --fondo: #f4f7f5;
+      --blanco: #ffffff;
+      --texto: #18332b;
+      --secundario: #52665f;
+      --verde: #176b50;
+      --verde-oscuro: #10513c;
+      --borde: #d7e2dc;
+      --aviso: #fff7e6;
+      --aviso-borde: #e8c77d;
+      --error: #9c2525;
+      --error-fondo: #fff0f0;
+      --exito: #17623e;
+      --exito-fondo: #edf8f0;
+      --sombra: 0 12px 35px rgba(24, 51, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px 14px 40px;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .cabecera { margin: 0 0 18px; }
+
+    .etiqueta-entrenamiento {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid #b8d7c6;
+      border-radius: 999px;
+      background: #eaf5ee;
+      color: #15583d;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 6px;
+      font-size: clamp(25px, 5vw, 35px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitulo { margin: 0; color: var(--secundario); }
+
+    .tarjeta {
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+    }
+
+    .pasos {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+
+    .paso {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: #dfe8e3;
+    }
+
+    .paso.activo { background: var(--verde); }
+
+    h2 { margin: 0 0 12px; font-size: clamp(21px, 4vw, 27px); }
+    h3 { margin: 22px 0 8px; font-size: 19px; }
+
+    p { margin: 0 0 13px; }
+
+    .texto-secundario { color: var(--secundario); font-size: 14px; }
+
+    .separador {
+      height: 1px;
+      margin: 20px 0;
+      border: 0;
+      background: var(--borde);
+    }
+
+    .aviso {
+      margin: 16px 0;
+      padding: 14px 15px;
+      border: 1px solid var(--aviso-borde);
+      border-radius: 12px;
+      background: var(--aviso);
+      color: #59451c;
+      font-size: 14px;
+    }
+
+    .nota {
+      margin: 14px 0;
+      padding: 13px 15px;
+      border-left: 4px solid var(--verde);
+      border-radius: 7px;
+      background: #f0f7f3;
+      color: #294b3d;
+      font-size: 14px;
+    }
+
+    .campo { margin: 18px 0; }
+
+    label, .etiqueta-campo {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .marca-obligatorio { color: #a12626; }
+
+    input, select {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 13px;
+      border: 1px solid #aebfb5;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--texto);
+      font: inherit;
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid rgba(23, 107, 80, .2);
+      outline-offset: 2px;
+      border-color: var(--verde);
+    }
+
+    input[readonly] {
+      background: #f1f5f2;
+      color: #304b40;
+      font-weight: 700;
+    }
+
+    input:disabled, select:disabled {
+      background: #edf1ee;
+      color: #64736c;
+    }
+
+    .ayuda { margin: 6px 0 0; color: var(--secundario); font-size: 13px; }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+
+    button {
+      min-height: 50px;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--verde);
+      color: #fff;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--verde-oscuro); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    button.secundario {
+      border: 1px solid #aebfb5;
+      background: #fff;
+      color: var(--texto);
+    }
+    button.secundario:hover { background: #f1f5f2; }
+
+    .casilla-consentimiento {
+      display: grid;
+      grid-template-columns: 25px 1fr;
+      gap: 11px;
+      align-items: start;
+      margin: 20px 0 8px;
+      padding: 15px;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      background: #fbfdfb;
+    }
+
+    .casilla-consentimiento input {
+      width: 22px;
+      min-height: 22px;
+      height: 22px;
+      margin: 3px 0 0;
+      accent-color: var(--verde);
+    }
+
+    .casilla-consentimiento label {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .codigo-resumen {
+      display: inline-block;
+      margin: 2px 0 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: #edf5f0;
+      color: #18543d;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .mensaje {
+      display: none;
+      margin: 16px 0;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .mensaje.error {
+      display: block;
+      border: 1px solid #edc0c0;
+      background: var(--error-fondo);
+      color: var(--error);
+    }
+    .mensaje.exito {
+      display: block;
+      border: 1px solid #b7d9c0;
+      background: var(--exito-fondo);
+      color: var(--exito);
+    }
+
+    .pantalla { display: none; }
+    .pantalla.activa { display: block; }
+
+    .pie-pagina {
+      margin: 18px 4px 0;
+      color: var(--secundario);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .exito-grande {
+      margin: 0 0 12px;
+      color: var(--exito);
+      font-size: 27px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 12px 9px 28px; font-size: 16px; }
+      .tarjeta { border-radius: 14px; }
+      .fila-botones { flex-direction: column-reverse; }
+      .fila-botones button { width: 100%; }
+    }
+  </style>
+
+  <!-- ÚNICA LIBRERÍA EXTERNA: cliente oficial supabase-js v2 distribuido por jsDelivr. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="cabecera">
+      <span class="etiqueta-entrenamiento">Entrenamiento · solo datos ficticios</span>
+      <h1>Formulario de seguimiento</h1>
+      <p class="subtitulo">Estudio de termografía infrarroja y vibrometría multifrecuencia en úlceras de pie diabético.</p>
+    </header>
+
+    <div class="pasos" aria-label="Progreso del formulario">
+      <span class="paso activo" id="barra1"></span>
+      <span class="paso" id="barra2"></span>
+      <span class="paso" id="barra3"></span>
+    </div>
+
+    <!-- ===================================================
+         PANTALLA 1. INFORMACIÓN Y CONFIRMACIÓN DEL CONSENTIMIENTO
+         La casilla confirma que existe consentimiento oficial firmado.
+         No sustituye el documento oficial firmado por el participante.
+         =================================================== -->
+    <section class="tarjeta pantalla activa" id="pantallaConsentimiento">
+      <h2>1. Información y consentimiento</h2>
+      <p>Esta aplicación está destinada al equipo investigador del estudio «Utilidad de la termografía infrarroja y la vibrometría multifrecuencia en la cicatrización de las úlceras de pie diabético: estudio observacional prospectivo».</p>
+      <p>El objetivo es analizar si la temperatura del pie y los umbrales de percepción vibratoria se relacionan con la evolución y cicatrización de las úlceras de pie diabético.</p>
+      <p>Se recogerán datos clínicos y demográficos, características de la úlcera, mediciones de su superficie, imágenes termográficas, resultados de vibrometría y datos relativos al tratamiento y a la evolución durante el seguimiento.</p>
+      <p>La participación es voluntaria. El paciente puede rechazar participar o retirarse en cualquier momento, sin que ello afecte a su asistencia sanitaria.</p>
+      <p>Los datos se registrarán mediante un código de participante, evitando introducir directamente datos identificativos en esta aplicación. La información se utilizará exclusivamente para los fines de investigación descritos en el protocolo y se tratará de forma confidencial.</p>
+      <p>Antes de participar, el paciente recibirá la hoja de información y el consentimiento informado correspondientes, que deberá leer y firmar. Para cualquier consulta o para comunicar su decisión de retirarse, podrá dirigirse al equipo investigador a través de los datos de contacto facilitados en dicha documentación.</p>
+      <p>La aplicación no sustituye la información ni el consentimiento informado oficiales del estudio.</p>
+
+      <div class="aviso">
+        <strong>Alcance de esta versión:</strong> este formulario guarda únicamente las nueve variables del diccionario facilitado y la confirmación de consentimiento. Todavía no contiene campos para datos demográficos, antecedentes, tratamiento ni para adjuntar fotografías termográficas, porque esas variables o archivos no están definidos en la tabla actual.
+      </div>
+
+      <div class="casilla-consentimiento">
+        <input type="checkbox" id="consentimientoCheck">
+        <label for="consentimientoCheck">Confirmo que la hoja de información se ha entregado y que el consentimiento informado oficial ha sido leído y firmado antes de continuar. <span class="marca-obligatorio">*</span></label>
+      </div>
+      <p class="ayuda">Esta casilla registra la confirmación del equipo investigador. No es una firma electrónica del participante.</p>
+
+      <div class="fila-botones">
+        <span></span>
+        <button type="button" id="continuarCodigo" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANTALLA 2. CÓDIGO DEL PARTICIPANTE (V1)
+         No se solicitan datos identificativos directos.
+         =================================================== -->
+    <section class="tarjeta pantalla" id="pantallaCodigo">
+      <h2>2. Código de participante</h2>
+      <p>Introduce el código asignado por el investigador. Utiliza el mismo código en todas las visitas de esa persona.</p>
+      <div class="campo">
+        <label for="codigoParticipante">V1 · Código de participante <span class="marca-obligatorio">*</span></label>
+        <input id="codigoParticipante" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="UPD-001" required pattern="UPD-[0-9]{3,}">
+        <p class="ayuda">Formato acordado: UPD-001, UPD-002, UPD-003… No escribas nombres ni otros datos identificativos.</p>
+      </div>
+      <div class="mensaje error" id="errorCodigo" role="alert"></div>
+      <div class="fila-botones">
+        <button type="button" class="secundario" id="volverConsentimiento">Volver</button>
+        <button type="button" id="continuarPreguntas">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANTALLA 3. VARIABLES V2 A V9
+         Los campos se muestran u ocultan según el tipo de visita
+         y el estado de la úlcera, respetando las restricciones SQL.
+         =================================================== -->
+    <section class="tarjeta pantalla" id="pantallaPreguntas">
+      <h2>3. Registro de la visita</h2>
+      <p>Código del participante:</p>
+      <div class="codigo-resumen" id="codigoResumen"></div>
+
+      <div class="aviso">
+        <strong>Importante para la visita basal:</strong> se guarda un registro por cada frecuencia de vibrometría. Envía un formulario por frecuencia, repitiendo el código y los datos basales. Tras cada envío correcto, vuelve a abrir el formulario para registrar la siguiente frecuencia.
+      </div>
+      <div class="nota">
+        Esta versión no solicita datos identificativos directos. No introduzcas información personal ni adjuntes fotografías en campos de texto.
+      </div>
+
+      <form id="formularioDatos" novalidate autocomplete="off">
+        <!-- V2: Área de la úlcera. -->
+        <div class="campo" id="grupoArea">
+          <label for="areaUlcera">V2 · ¿Cuál es el área de la úlcera del participante en esta visita? (cm²) <span class="marca-obligatorio">*</span></label>
+          <input id="areaUlcera" type="number" inputmode="decimal" step="any" placeholder="Ejemplo ficticio: 2.35">
+          <p class="ayuda" id="ayudaArea">Introduce un número mayor que 0 si la úlcera está abierta. No se ha establecido un valor máximo.</p>
+        </div>
+
+        <!-- V3: Umbral vibratorio, solo en visita basal. -->
+        <div class="campo" id="grupoUmbral">
+          <label for="umbralVibratorio">V3 · ¿Cuál es el umbral de percepción vibratoria obtenido en esta frecuencia? (dB) <span class="marca-obligatorio">*</span></label>
+          <input id="umbralVibratorio" type="number" inputmode="decimal" step="any" placeholder="Introduce el resultado del dispositivo">
+          <p class="ayuda">El rango admitido por el dispositivo está [PENDIENTE] de confirmar; por ahora no se aplica un límite numérico inventado.</p>
+        </div>
+
+        <!-- V4: Frecuencia, solo en visita basal. -->
+        <div class="campo" id="grupoFrecuencia">
+          <label for="frecuenciaHz">V4 · ¿A qué frecuencia corresponde este umbral de percepción vibratoria? (Hz) <span class="marca-obligatorio">*</span></label>
+          <input id="frecuenciaHz" type="number" inputmode="numeric" step="1" placeholder="Frecuencia utilizada">
+          <p class="ayuda">Introduce un número entero correspondiente a una frecuencia realmente utilizada. La lista estandarizada está [PENDIENTE] de definir.</p>
+        </div>
+
+        <!-- V5: Gradiente térmico. -->
+        <div class="campo" id="grupoGradiente">
+          <label for="gradienteTermico">V5 · ¿Cuál es la diferencia de temperatura entre el área de la úlcera y el punto anatómico equivalente del pie contralateral? (°C) <span class="marca-obligatorio">*</span></label>
+          <input id="gradienteTermico" type="number" inputmode="decimal" step="any" placeholder="Puede ser positivo, negativo o cero">
+          <p class="ayuda">Introduce la diferencia térmica calculada con el criterio definido en el protocolo.</p>
+        </div>
+
+        <!-- V6: Tipo de visita. -->
+        <div class="campo">
+          <label for="tipoVisita">V6 · ¿A qué visita corresponde este registro? <span class="marca-obligatorio">*</span></label>
+          <select id="tipoVisita" required>
+            <option value="1">1 · Basal</option>
+            <option value="2">2 · Semana 2</option>
+            <option value="3">3 · Semana 4</option>
+            <option value="4">4 · Semana 12</option>
+            <option value="5">5 · Visita anticipada por cicatrización</option>
+            <option value="6">6 · Visita de confirmación</option>
+          </select>
+        </div>
+
+        <!-- V7: Estado de la úlcera. -->
+        <div class="campo">
+          <label for="estadoUlcera">V7 · ¿Cuál es el estado actual de la úlcera? <span class="marca-obligatorio">*</span></label>
+          <select id="estadoUlcera" required>
+            <option value="0">0 · Úlcera abierta</option>
+            <option value="1">1 · Cicatrización completa observada, pendiente de confirmación</option>
+            <option value="2">2 · Cicatrización confirmada</option>
+          </select>
+          <p class="ayuda" id="ayudaEstado">En la visita basal, el estado debe ser «úlcera abierta».</p>
+        </div>
+
+        <!-- V8: Porcentaje calculado; el área basal auxiliar no se envía. -->
+        <div class="campo" id="grupoReduccion">
+          <label for="reduccionArea">V8 · ¿Cuál es el porcentaje de reducción del área respecto a la visita basal? (%)</label>
+          <div class="campo" id="grupoAreaBasalReferencia">
+            <label for="areaBasalReferencia">Área registrada en la visita basal (cm²), solo para calcular el porcentaje</label>
+            <input id="areaBasalReferencia" type="number" inputmode="decimal" step="any" placeholder="Introduce el área basal">
+            <p class="ayuda">Este dato auxiliar solo permite hacer el cálculo en esta pantalla; no se guarda como una columna adicional.</p>
+          </div>
+          <input id="reduccionArea" type="text" readonly placeholder="Se calculará automáticamente cuando sea posible">
+          <p class="ayuda" id="ayudaReduccion">Fórmula: (área basal − área de esta visita) / área basal × 100.</p>
+        </div>
+
+        <!-- V9: Fecha de visita. -->
+        <div class="campo">
+          <label for="fechaVisita">V9 · ¿Cuál es la fecha de realización de la visita? <span class="marca-obligatorio">*</span></label>
+          <input id="fechaVisita" type="date" required>
+          <p class="ayuda">No se admiten fechas posteriores al día actual.</p>
+        </div>
+
+        <div class="mensaje error" id="mensajeError" role="alert" aria-live="assertive"></div>
+
+        <div class="fila-botones">
+          <button type="button" class="secundario" id="volverCodigo">Volver</button>
+          <button type="submit" id="botonEnviar">Enviar registro</button>
+        </div>
+        <p class="ayuda">Al enviar, se guarda una fila en Supabase. Esta página no consulta ni descarga registros de la base de datos.</p>
+      </form>
+    </section>
+
+    <!-- ===================================================
+         PANTALLA DE CONFIRMACIÓN: aparece solo si Supabase
+         confirma que la inserción se ha realizado correctamente.
+         No hay botón para reenviar desde esta pantalla.
+         =================================================== -->
+    <section class="tarjeta pantalla" id="pantallaExito" aria-live="polite">
+      <p class="exito-grande">Registro enviado correctamente</p>
+      <p>Supabase ha aceptado el registro para su almacenamiento.</p>
+      <p>Código de participante:</p>
+      <div class="codigo-resumen" id="codigoFinal"></div>
+      <div class="nota">Esta pantalla no permite volver a enviar este mismo formulario. Para registrar otra frecuencia basal, abre de nuevo el archivo y completa un nuevo registro con la siguiente frecuencia.</div>
+    </section>
+
+    <footer class="pie-pagina">
+      Formulario de entrenamiento. Utiliza exclusivamente datos ficticios. No introduzcas datos identificativos ni información clínica real.
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================
+       CONFIGURACIÓN: pega aquí la URL del proyecto y la clave
+       PUBLICABLE de Supabase. Nunca uses service_role ni una
+       clave secreta en este archivo.
+       ===================================================== */
+    const SUPABASE_URL = "https://oigvhvedsouchvltmnmi.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_QYZRXnKAI95tfHV9jAbUHA_9B7zQdbN";
+
+    /* El nombre debe coincidir exactamente con el nombre real
+       de la tabla en Supabase. Esta solicitud indica este nombre. */
+    const TABLA_SUPABASE = "termografia_vibrometria";
+
+    /* =====================================================
+       CREAR EL CLIENTE DE SUPABASE
+       No se guardan sesiones en el navegador y no se utiliza
+       almacenamiento local, cookies, analítica ni seguimiento.
+       ===================================================== */
+    let clienteSupabase = null;
+    let codigoActual = "";
+    let envioCompletado = false;
+
+    const porId = (id) => document.getElementById(id);
+
+    /* =====================================================
+       CAMBIAR ENTRE LAS TRES PANTALLAS DEL FORMULARIO
+       ===================================================== */
+    function mostrarPantalla(numero) {
+      const pantallas = [
+        porId("pantallaConsentimiento"),
+        porId("pantallaCodigo"),
+        porId("pantallaPreguntas")
+      ];
+      pantallas.forEach((pantalla, indice) => {
+        pantalla.classList.toggle("activa", indice === numero - 1);
+      });
+      porId("pantallaExito").classList.remove("activa");
+      [1, 2, 3].forEach((n) => {
+        porId(`barra${n}`).classList.toggle("activo", n <= numero);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =====================================================
+       CONFIGURAR LA FECHA MÁXIMA EN EL CAMPO DE FECHA
+       Se usa la fecha local del navegador en formato AAAA-MM-DD.
+       ===================================================== */
+    function fechaLocalISO() {
+      const ahora = new Date();
+      const anio = ahora.getFullYear();
+      const mes = String(ahora.getMonth() + 1).padStart(2, "0");
+      const dia = String(ahora.getDate()).padStart(2, "0");
+      return `${anio}-${mes}-${dia}`;
+    }
+    porId("fechaVisita").max = fechaLocalISO();
+
+    /* =====================================================
+       VALIDAR Y AVANZAR DESDE LA PANTALLA DE CONSENTIMIENTO
+       La casilla solo confirma que existe el consentimiento
+       oficial firmado; no sustituye ese documento.
+       ===================================================== */
+    porId("consentimientoCheck").addEventListener("change", (evento) => {
+      porId("continuarCodigo").disabled = !evento.target.checked;
+    });
+    porId("continuarCodigo").addEventListener("click", () => {
+      if (!porId("consentimientoCheck").checked) return;
+      mostrarPantalla(2);
+      porId("codigoParticipante").focus();
+    });
+
+    /* =====================================================
+       VALIDAR EL CÓDIGO UPD-001, UPD-002, ETC.
+       ===================================================== */
+    porId("codigoParticipante").addEventListener("input", (evento) => {
+      evento.target.value = evento.target.value.toUpperCase().replace(/\s+/g, "");
+      porId("errorCodigo").classList.remove("error");
+      porId("errorCodigo").textContent = "";
+    });
+
+    porId("continuarPreguntas").addEventListener("click", () => {
+      const campo = porId("codigoParticipante");
+      const codigo = campo.value.trim();
+      const correcto = /^UPD-[0-9]{3,}$/.test(codigo);
+      if (!correcto) {
+        porId("errorCodigo").textContent = "El código no tiene el formato esperado. Escribe, por ejemplo, UPD-001.";
+        porId("errorCodigo").classList.add("error");
+        campo.focus();
+        return;
+      }
+      codigoActual = codigo;
+      porId("codigoResumen").textContent = codigoActual;
+      mostrarPantalla(3);
+      actualizarCamposPorVisita();
+    });
+
+    porId("volverConsentimiento").addEventListener("click", () => mostrarPantalla(1));
+    porId("volverCodigo").addEventListener("click", () => mostrarPantalla(2));
+
+    /* =====================================================
+       MOSTRAR LOS CAMPOS QUE CORRESPONDEN A CADA VISITA
+       Basal: umbral y frecuencia obligatorios.
+       Confirmación: no se registra gradiente térmico.
+       Área: obligatoria solo si la úlcera está abierta.
+       ===================================================== */
+    function mostrarGrupo(id, visible) {
+      porId(id).style.display = visible ? "block" : "none";
+    }
+
+    function actualizarCamposPorVisita() {
+      const visita = Number(porId("tipoVisita").value);
+      const basal = visita === 1;
+      const confirmacion = visita === 6;
+      const estado = porId("estadoUlcera");
+
+      mostrarGrupo("grupoUmbral", basal);
+      mostrarGrupo("grupoFrecuencia", basal);
+      mostrarGrupo("grupoGradiente", !confirmacion);
+      porId("umbralVibratorio").required = basal;
+      porId("frecuenciaHz").required = basal;
+      porId("gradienteTermico").required = !confirmacion;
+
+      if (!basal) {
+        porId("umbralVibratorio").value = "";
+        porId("frecuenciaHz").value = "";
+      }
+      if (confirmacion) porId("gradienteTermico").value = "";
+
+      // La visita basal debe comenzar con una úlcera abierta.
+      estado.disabled = basal;
+      if (basal) estado.value = "0";
+      // La restricción SQL solo permite estado 2 en visita 6.
+      const opcionConfirmada = estado.querySelector('option[value="2"]');
+      opcionConfirmada.disabled = !confirmacion;
+      if (!confirmacion && estado.value === "2") estado.value = "0";
+
+      porId("ayudaEstado").textContent = basal
+        ? "En la visita basal el estado se fija como úlcera abierta."
+        : "Selecciona el estado observado en esta visita. La cicatrización confirmada solo se puede marcar en la visita de confirmación.";
+
+      actualizarCamposPorEstado();
+      actualizarReduccion();
+    }
+
+    function actualizarCamposPorEstado() {
+      const estado = Number(porId("estadoUlcera").value);
+      const abierta = estado === 0;
+      const visita = Number(porId("tipoVisita").value);
+      const visitaConPorcentaje = [2, 3, 4].includes(visita);
+
+      mostrarGrupo("grupoArea", abierta);
+      porId("areaUlcera").required = abierta;
+      if (!abierta) porId("areaUlcera").value = "";
+      porId("ayudaArea").textContent = abierta
+        ? "Introduce un número mayor que 0. No se ha establecido un valor máximo."
+        : "Al indicar cicatrización completa, el área se enviará como no aplicable (NULL), no como cero.";
+
+      mostrarGrupo("grupoAreaBasalReferencia", visitaConPorcentaje && abierta);
+      porId("areaBasalReferencia").required = visitaConPorcentaje && abierta;
+      if (!visitaConPorcentaje || !abierta) porId("areaBasalReferencia").value = "";
+
+      actualizarReduccion();
+    }
+
+    porId("tipoVisita").addEventListener("change", actualizarCamposPorVisita);
+    porId("estadoUlcera").addEventListener("change", actualizarCamposPorEstado);
+    porId("areaUlcera").addEventListener("input", actualizarReduccion);
+    porId("areaBasalReferencia").addEventListener("input", actualizarReduccion);
+
+    /* =====================================================
+       CALCULAR EL PORCENTAJE DE REDUCCIÓN
+       La referencia basal es un campo auxiliar de pantalla:
+       no se guarda como una columna independiente.
+       El resultado puede ser negativo si el área aumenta.
+       ===================================================== */
+    function obtenerCalculoReduccion() {
+      const visita = Number(porId("tipoVisita").value);
+      const estado = Number(porId("estadoUlcera").value);
+      if (![2, 3, 4].includes(visita) || estado !== 0) return null;
+
+      const areaBasalTexto = porId("areaBasalReferencia").value.trim();
+      const areaActualTexto = porId("areaUlcera").value.trim();
+      if (!areaBasalTexto || !areaActualTexto) return null;
+
+      const basal = Number(areaBasalTexto);
+      const actual = Number(areaActualTexto);
+      if (!Number.isFinite(basal) || basal <= 0 || !Number.isFinite(actual) || actual <= 0) return null;
+      return ((basal - actual) / basal) * 100;
+    }
+
+    function actualizarReduccion() {
+      const visita = Number(porId("tipoVisita").value);
+      const estado = Number(porId("estadoUlcera").value);
+      const calculo = obtenerCalculoReduccion();
+      const campo = porId("reduccionArea");
+
+      if (![2, 3, 4].includes(visita)) {
+        campo.value = "";
+        campo.placeholder = "No corresponde a esta visita";
+        porId("ayudaReduccion").textContent = "El porcentaje se contempla para las semanas 2, 4 y 12.";
+      } else if (estado !== 0) {
+        campo.value = "";
+        campo.placeholder = "No calculable: úlcera cicatrizada";
+        porId("ayudaReduccion").textContent = "No se calcula si no hay un área de seguimiento porque la úlcera está cicatrizada.";
+      } else if (calculo === null) {
+        campo.value = "";
+        campo.placeholder = "Introduce el área basal y el área actual";
+        porId("ayudaReduccion").textContent = "Para calcularlo necesitas el área basal de referencia y el área de esta visita.";
+      } else {
+        campo.value = String(calculo);
+        porId("ayudaReduccion").textContent = `Resultado calculado: ${calculo.toLocaleString("es-ES", { maximumFractionDigits: 4 })} %. Puede ser negativo si el área ha aumentado.`;
+      }
+    }
+
+    /* =====================================================
+       MENSAJES DE ERROR EN ESPAÑOL
+       Se mantiene la información en pantalla si falla el envío.
+       ===================================================== */
+    function mostrarError(mensaje) {
+      const caja = porId("mensajeError");
+      caja.textContent = mensaje;
+      caja.className = "mensaje error";
+      caja.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function explicarErrorSupabase(error) {
+      if (!error) return "No se ha podido confirmar el envío. Revisa la conexión e inténtalo de nuevo.";
+      if (error.code === "23505") {
+        return "Ya existe un registro para este participante y esta visita o frecuencia. Comprueba el código, el tipo de visita y la frecuencia.";
+      }
+      if (error.code === "23514") {
+        return "Algún dato no cumple las reglas de la tabla. Revisa el estado de la úlcera, el área, la visita y las mediciones obligatorias.";
+      }
+      if (error.code === "23502") {
+        return "Falta un dato obligatorio para la tabla. Revisa los campos marcados con asterisco.";
+      }
+      if (error.code === "42501" || error.status === 401 || error.status === 403) {
+        return "Supabase ha rechazado la operación por permisos. Comprueba la clave pública, los permisos de INSERT y la política RLS.";
+      }
+      if (error.message && /relation .* does not exist|could not find the table|schema cache/i.test(error.message)) {
+        return "No se encuentra la tabla configurada. Comprueba que TABLA_SUPABASE coincide exactamente con el nombre de la tabla en Supabase y que está disponible en la API.";
+      }
+      return "No se ha podido guardar el registro. Comprueba la conexión, el nombre de la tabla y los permisos de inserción. Detalle recibido: " + (error.message || "error no especificado");
+    }
+
+    /* =====================================================
+       VALIDAR EL FORMULARIO ANTES DEL ENVÍO
+       ===================================================== */
+    function numeroObligatorio(id, etiqueta, opciones = {}) {
+      const texto = porId(id).value.trim();
+      if (texto === "") throw new Error(`Completa el campo: ${etiqueta}.`);
+      const numero = Number(texto);
+      if (!Number.isFinite(numero)) throw new Error(`El campo «${etiqueta}» debe ser un número válido.`);
+      if (opciones.positivo && numero <= 0) throw new Error(`El campo «${etiqueta}» debe ser mayor que 0.`);
+      if (opciones.entero && !Number.isInteger(numero)) throw new Error(`El campo «${etiqueta}» debe ser un número entero.`);
+      return numero;
+    }
+
+    function construirRegistro() {
+      if (!porId("consentimientoCheck").checked) {
+        throw new Error("No se ha confirmado la existencia del consentimiento informado oficial firmado.");
+      }
+      if (!/^UPD-[0-9]{3,}$/.test(codigoActual)) {
+        throw new Error("El código del participante no tiene el formato esperado UPD-001.");
+      }
+
+      const visita = Number(porId("tipoVisita").value);
+      const estado = Number(porId("estadoUlcera").value);
+      const fecha = porId("fechaVisita").value;
+      if (!fecha) throw new Error("Selecciona la fecha de la visita.");
+      if (fecha > fechaLocalISO()) throw new Error("La fecha de visita no puede ser posterior al día actual.");
+
+      let area = null;
+      if (estado === 0) {
+        area = numeroObligatorio("areaUlcera", "Área de la úlcera", { positivo: true });
+      }
+
+      let umbral = null;
+      let frecuencia = null;
+      if (visita === 1) {
+        umbral = numeroObligatorio("umbralVibratorio", "Umbral vibratorio");
+        frecuencia = numeroObligatorio("frecuenciaHz", "Frecuencia", { entero: true });
+      }
+
+      let gradiente = null;
+      if (visita !== 6) {
+        gradiente = numeroObligatorio("gradienteTermico", "Gradiente térmico");
+      }
+
+      let reduccion = null;
+      if ([2, 3, 4].includes(visita) && estado === 0) {
+        const areaBasal = numeroObligatorio("areaBasalReferencia", "Área basal de referencia", { positivo: true });
+        if (area === null) throw new Error("Falta el área de esta visita para calcular la reducción.");
+        reduccion = ((areaBasal - area) / areaBasal) * 100;
+        if (!Number.isFinite(reduccion)) throw new Error("No se ha podido calcular el porcentaje de reducción.");
+      }
+
+      return {
+        codigo_participante: codigoActual,
+        area_ulcera: area,
+        umbral_vibratorio_db: umbral,
+        frecuencia_hz: frecuencia,
+        gradiente_termico: gradiente,
+        tipo_visita: visita,
+        estado_ulcera: estado,
+        reduccion_area_pct: reduccion,
+        fecha_visita: fecha,
+        consentimiento: true
+      };
+    }
+
+    /* =====================================================
+       ENVIAR A SUPABASE
+       Se utiliza insert() sin select(): no se solicita leer ni
+       devolver la fila, porque el rol anon no tiene permiso SELECT.
+       ===================================================== */
+    porId("formularioDatos").addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      if (envioCompletado) return;
+
+      const boton = porId("botonEnviar");
+      const cajaError = porId("mensajeError");
+      cajaError.className = "mensaje";
+      cajaError.textContent = "";
+
+      let registro;
+      try {
+        registro = construirRegistro();
+      } catch (error) {
+        mostrarError(error.message);
+        return;
+      }
+
+      if (SUPABASE_URL === "PEGA_AQUI_TU_PROJECT_URL" || SUPABASE_ANON_KEY === "PEGA_AQUI_TU_CLAVE_PUBLICA") {
+        mostrarError("Antes de enviar, pega la URL del proyecto y la clave pública de Supabase en las dos constantes del principio del código.");
+        return;
+      }
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        mostrarError("No se ha podido cargar la librería oficial de Supabase. Comprueba la conexión a internet y vuelve a abrir el formulario.");
+        return;
+      }
+
+      boton.disabled = true;
+      boton.textContent = "Enviando…";
+
+      try {
+        if (!clienteSupabase) {
+          clienteSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+              autoRefreshToken: false,
+              persistSession: false,
+              detectSessionInUrl: false
+            }
+          });
+        }
+
+        const { error } = await clienteSupabase
+          .from(TABLA_SUPABASE)
+          .insert(registro);
+
+        if (error) throw error;
+
+        // El envío correcto bloquea cualquier segundo envío desde esta pantalla.
+        envioCompletado = true;
+        porId("codigoFinal").textContent = codigoActual;
+        porId("pantallaConsentimiento").classList.remove("activa");
+        porId("pantallaCodigo").classList.remove("activa");
+        porId("pantallaPreguntas").classList.remove("activa");
+        porId("pantallaExito").classList.add("activa");
+        [1, 2, 3].forEach((n) => porId(`barra${n}`).classList.add("activo"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (error) {
+        mostrarError(explicarErrorSupabase(error));
+        boton.disabled = false;
+        boton.textContent = "Reintentar envío";
+      }
+    });
+  </script>
+</body>
+</html>
